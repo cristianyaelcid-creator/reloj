@@ -1,0 +1,1845 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090D">
+<title>ATELIER — Digital Experiences</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#08090D;
+  --surface:#111218;
+  --gold:#D6B779;
+  --white:#F5F3ED;
+  --gray:#92939B;
+  --line:rgba(214,183,121,.16);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+}
+
+::selection {
+  background:var(--gold);
+  color:var(--bg);
+}
+
+/* PRELOADER */
+
+.loader {
+  position:fixed;
+  inset:0;
+  background:#08090D;
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:opacity .8s,visibility .8s;
+}
+
+.loader.hide {
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader-content {
+  text-align:center;
+}
+
+.loader-logo {
+  font-family:'Playfair Display';
+  font-size:35px;
+  letter-spacing:8px;
+  color:var(--gold);
+}
+
+.loader-line {
+  height:1px;
+  width:180px;
+  background:rgba(214,183,121,.2);
+  margin:22px auto;
+  overflow:hidden;
+}
+
+.loader-progress {
+  height:100%;
+  width:0;
+  background:var(--gold);
+  animation:loading 1.4s ease forwards;
+}
+
+@keyframes loading {
+  to {width:100%}
+}
+
+/* BACKGROUND */
+
+.background-glow {
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:rgba(190,150,80,.07);
+  filter:blur(150px);
+  border-radius:50%;
+  top:0;
+  right:-300px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.noise {
+  position:fixed;
+  inset:0;
+  opacity:.025;
+  pointer-events:none;
+  z-index:1000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* NAVIGATION */
+
+nav {
+  height:85px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(8,9,13,.8);
+  backdrop-filter:blur(20px);
+  transition:.4s;
+}
+
+.logo {
+  font-family:'Playfair Display';
+  font-size:25px;
+  letter-spacing:4px;
+}
+
+.logo span {color:var(--gold)}
+
+.nav-links {
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+.nav-links a {
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--gray);
+  transition:.3s;
+}
+
+.nav-links a:hover {color:var(--gold)}
+
+.nav-contact {
+  padding:13px 22px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.nav-contact:hover {
+  background:var(--gold);
+  color:var(--bg);
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  padding:180px 10% 110px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+}
+
+.eyebrow,.section-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display';
+  font-weight:400;
+  font-size:clamp(55px,9vw,115px);
+  line-height:1.05;
+  max-width:1000px;
+  animation:heroEnter 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+.hero h1 em {
+  color:var(--gold);
+  font-weight:400;
+}
+
+.hero-description {
+  color:var(--gray);
+  max-width:450px;
+  font-size:14px;
+  line-height:2;
+  margin-top:30px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:25px;
+  align-items:center;
+  margin-top:45px;
+}
+
+.primary-btn {
+  display:inline-block;
+  background:var(--gold);
+  color:var(--bg);
+  padding:17px 28px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:600;
+  transition:.4s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 35px #d6b77930;
+}
+
+.text-btn {
+  font-size:11px;
+  color:var(--gray);
+  border-bottom:1px solid var(--gold);
+  padding-bottom:7px;
+}
+
+.hero-number {
+  position:absolute;
+  right:10%;
+  bottom:90px;
+  font-family:'Playfair Display';
+  font-size:110px;
+  color:rgba(214,183,121,.1);
+}
+
+@keyframes heroEnter {
+  from {opacity:0;transform:translateY(50px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* GENERAL */
+
+section {
+  padding:120px 10%;
+}
+
+.section-title {
+  font-family:'Playfair Display';
+  font-size:clamp(38px,5vw,68px);
+  font-weight:400;
+  line-height:1.15;
+  margin-bottom:25px;
+}
+
+.section-description {
+  color:var(--gray);
+  font-size:14px;
+  line-height:2;
+  max-width:550px;
+}
+
+/* PROJECTS */
+
+.projects,.services {
+  background:#0D0E13;
+}
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+  margin-top:60px;
+}
+
+.project {
+  overflow:hidden;
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.06);
+  transition:.5s cubic-bezier(.16,1,.3,1);
+}
+
+.project:hover {
+  transform:translateY(-8px);
+  border-color:var(--line);
+}
+
+.project-image {
+  height:300px;
+  background-size:cover;
+  background-position:center;
+  filter:brightness(.72);
+  transition:1s;
+}
+
+.project:hover .project-image {
+  transform:scale(1.05);
+  filter:brightness(1);
+}
+
+.project-info {
+  padding:25px;
+}
+
+.project-info h3 {
+  font-family:'Playfair Display';
+  font-size:25px;
+  font-weight:400;
+}
+
+.project-info p {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gray);
+  margin-top:10px;
+}
+
+/* WATCH SECTION */
+
+.experience {
+  text-align:center;
+  position:relative;
+}
+
+.experience .section-description {
+  margin:auto;
+}
+
+.watch-stage {
+  width:100%;
+  max-width:1050px;
+  height:690px;
+  margin:65px auto 20px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center,rgba(193,153,85,.14),transparent 55%),
+    linear-gradient(145deg,#15151a,#08090D);
+}
+
+.watch-stage::before,
+.watch-stage::after {
+  content:"";
+  position:absolute;
+  border:1px solid rgba(214,183,121,.08);
+  border-radius:50%;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+.watch-stage::before {
+  width:450px;
+  height:450px;
+}
+
+.watch-stage::after {
+  width:580px;
+  height:580px;
+}
+
+#watchCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:2;
+  cursor:grab;
+  touch-action:pan-y;
+  outline:none;
+}
+
+#watchCanvas:active {cursor:grabbing}
+
+.watch-caption {
+  position:absolute;
+  top:30px;
+  left:30px;
+  z-index:4;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.watch-status {
+  position:absolute;
+  bottom:25px;
+  left:30px;
+  right:30px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--gray);
+  font-size:9px;
+  letter-spacing:2px;
+  z-index:4;
+  pointer-events:none;
+}
+
+.watch-loading {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  z-index:1;
+}
+
+.watch-controls {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:35px 0 20px;
+}
+
+.gold-button,.outline-button {
+  padding:16px 25px;
+  cursor:pointer;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.4s;
+}
+
+.gold-button {
+  background:var(--gold);
+  color:#08090D;
+  border:1px solid var(--gold);
+}
+
+.gold-button:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #d6b77935;
+}
+
+.outline-button {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid rgba(214,183,121,.4);
+}
+
+.outline-button:hover {
+  background:rgba(214,183,121,.1);
+}
+
+.watch-hint {
+  font-size:10px;
+  color:var(--gray);
+  letter-spacing:1px;
+  margin:25px 0 45px;
+}
+
+.parts-navigation {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:30px auto 50px;
+}
+
+.parts-navigation button {
+  padding:13px 17px;
+  color:var(--gray);
+  background:transparent;
+  border:1px solid rgba(255,255,255,.1);
+  font-size:9px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.parts-navigation button:hover,
+.parts-navigation button.active {
+  color:var(--gold);
+  border-color:var(--gold);
+  background:#d6b7790c;
+}
+
+.watch-description {
+  max-width:650px;
+  margin:auto;
+  display:flex;
+  gap:25px;
+  text-align:left;
+  min-height:140px;
+}
+
+.watch-description-number {
+  font-family:'Playfair Display';
+  font-size:50px;
+  color:#d6b77955;
+}
+
+.watch-description h3 {
+  font-family:'Playfair Display';
+  font-weight:400;
+  color:var(--gold);
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+.watch-description p {
+  font-size:13px;
+  color:var(--gray);
+  line-height:1.9;
+}
+
+/* SERVICES */
+
+.service-list {
+  margin-top:50px;
+}
+
+.service {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:32px 5px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  transition:.4s;
+}
+
+.service:hover {
+  padding-left:20px;
+  color:var(--gold);
+}
+
+.service h3 {
+  font-family:'Playfair Display';
+  font-weight:400;
+  font-size:28px;
+}
+
+.service span {color:var(--gold)}
+
+/* ABOUT */
+
+.about-content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.about-number {
+  font-family:'Playfair Display';
+  font-size:180px;
+  color:#d6b77920;
+  text-align:center;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#201C13,#08090D 70%);
+  padding-top:160px;
+  padding-bottom:160px;
+}
+
+.contact h2 {
+  font-family:'Playfair Display';
+  font-size:clamp(40px,7vw,85px);
+  font-weight:400;
+  margin-bottom:25px;
+}
+
+.contact h2 em {color:var(--gold)}
+
+.contact .section-description {
+  margin:0 auto 35px;
+}
+
+/* FOOTER */
+
+footer {
+  padding:35px 10%;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:10px;
+  color:var(--gray);
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+  nav {
+    padding:0 6%;
+    height:75px;
+  }
+
+  .nav-links {display:none}
+
+  .hero {
+    padding:160px 7% 110px;
+  }
+
+  .hero-number {
+    font-size:65px;
+    bottom:35px;
+  }
+
+  section {padding:85px 7%}
+
+  .project-grid {grid-template-columns:1fr}
+
+  .project-image {height:230px}
+
+  .watch-stage {height:540px}
+
+  .watch-stage::after {
+    width:420px;
+    height:420px;
+  }
+
+  .watch-stage::before {
+    width:310px;
+    height:310px;
+  }
+
+  .about-content {
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .about-number {font-size:100px}
+
+  .watch-description {padding:0 5px}
+
+  .watch-description h3 {font-size:23px}
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+
+<!-- THREE.JS IMPORTS -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">ATELIER.</div>
+    <div class="loader-line">
+      <div class="loader-progress"></div>
+    </div>
+    <small style="color:#92939B;letter-spacing:3px;font-size:9px">
+      CREATING EXPERIENCE
+    </small>
+  </div>
+</div>
+
+<div class="background-glow"></div>
+<div class="noise"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#inicio" class="logo">ATELIER<span>.</span></a>
+
+  <ul class="nav-links">
+    <li><a href="#inicio">INICIO</a></li>
+    <li><a href="#proyectos">PROYECTOS</a></li>
+    <li><a href="#experiencia">EXPERIENCIAS</a></li>
+    <li><a href="#nosotros">NOSOTROS</a></li>
+  </ul>
+
+  <a href="#contacto" class="nav-contact">CONTACTAR ↗</a>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="inicio">
+
+  <div class="eyebrow">INDEPENDENT DIGITAL STUDIO — 2026</div>
+
+  <h1>
+    Creamos<br>
+    experiencias<br>
+    <em>extraordinarias.</em>
+  </h1>
+
+  <p class="hero-description">
+    Diseñamos experiencias digitales donde la creatividad,
+    la tecnología y la elegancia se encuentran.
+    Cada detalle tiene un propósito.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#proyectos" class="primary-btn">EXPLORAR PROYECTOS ↗</a>
+    <a href="#experiencia" class="text-btn">DESCUBRIR MÁS ↓</a>
+  </div>
+
+  <div class="hero-number">01</div>
+
+</header>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="proyectos">
+
+  <div class="reveal">
+    <div class="section-label">01 — PORTAFOLIO</div>
+    <h2 class="section-title">Una visión diferente.</h2>
+    <p class="section-description">
+      Cada proyecto es una oportunidad para transformar
+      una idea en una experiencia memorable.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project reveal">
+      <div class="project-image"
+      style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000')"></div>
+      <div class="project-info">
+        <h3>TIMEPIECE</h3>
+        <p>PRODUCT DESIGN — INTERACTIVE EXPERIENCE</p>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image"
+      style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000')"></div>
+      <div class="project-info">
+        <h3>ÉLÉGANCE</h3>
+        <p>BRANDING — DIGITAL COMMERCE</p>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image"
+      style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000')"></div>
+      <div class="project-info">
+        <h3>VISION</h3>
+        <p>TECHNOLOGY — DIGITAL DESIGN</p>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image"
+      style="background-image:url('https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1000')"></div>
+      <div class="project-info">
+        <h3>MONOCHROME</h3>
+        <p>ART DIRECTION — VISUAL IDENTITY</p>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- 3D WATCH -->
+
+<section class="experience" id="experiencia">
+
+  <div class="reveal">
+    <div class="section-label">02 — INTERACTIVE LAB</div>
+    <h2 class="section-title">La ingeniería detrás del tiempo.</h2>
+    <p class="section-description">
+      Explora un reloj mecánico en tres dimensiones.
+      Observa sus componentes, cambia su perspectiva
+      y descubre lo que existe en su interior.
+    </p>
+  </div>
+
+  <div class="watch-stage reveal">
+
+    <div class="watch-caption">
+      ATELIER — MECHANICAL COLLECTION / 001
+    </div>
+
+    <div class="watch-loading" id="watchLoading">
+      INITIALIZING 3D ENGINE...
+    </div>
+
+    <canvas id="watchCanvas"></canvas>
+
+    <div class="watch-status">
+      <span id="watchMode">360° INTERACTIVE VIEW</span>
+      <span>THREE DIMENSIONAL OBJECT</span>
+    </div>
+
+  </div>
+
+  <div class="watch-controls reveal">
+    <button class="gold-button" id="explodeBtn">
+      DESARMAR RELOJ ↗
+    </button>
+
+    <button class="outline-button" id="assembleBtn">
+      RESTAURAR
+    </button>
+
+    <button class="outline-button" id="rotateBtn">
+      ROTACIÓN AUTOMÁTICA
+    </button>
+  </div>
+
+  <p class="watch-hint">
+    ARRASTRA PARA ROTAR · DESPLAZA PARA EXPLORAR · OBSERVA EN 360°
+  </p>
+
+  <div class="parts-navigation reveal">
+    <button data-part="strapTop">01 CORREA</button>
+    <button data-part="glass">02 CRISTAL</button>
+    <button data-part="dial">03 ESFERA</button>
+    <button data-part="hands">04 AGUJAS</button>
+    <button data-part="movement">05 MECANISMO</button>
+    <button data-part="case">06 CAJA</button>
+  </div>
+
+  <div class="watch-description reveal">
+
+    <div class="watch-description-number" id="partNumber">00</div>
+
+    <div>
+      <h3 id="partTitle">La precisión está en los detalles.</h3>
+      <p id="partDescription">
+        Un reloj es mucho más que un instrumento para medir el tiempo.
+        Explora sus componentes y descubre su arquitectura.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="servicios">
+
+  <div class="reveal">
+    <div class="section-label">03 — ESPECIALIDADES</div>
+    <h2 class="section-title">Lo que hacemos.</h2>
+    <p class="section-description">
+      Transformamos ideas en soluciones digitales
+      con identidad, personalidad y propósito.
+    </p>
+  </div>
+
+  <div class="service-list reveal">
+
+    <div class="service">
+      <h3>Diseño web</h3>
+      <span>01 ↗</span>
+    </div>
+
+    <div class="service">
+      <h3>Experiencias 3D</h3>
+      <span>02 ↗</span>
+    </div>
+
+    <div class="service">
+      <h3>Identidad visual</h3>
+      <span>03 ↗</span>
+    </div>
+
+    <div class="service">
+      <h3>Diseño interactivo</h3>
+      <span>04 ↗</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="nosotros">
+
+  <div class="about-content">
+
+    <div class="reveal">
+      <div class="section-label">04 — NUESTRA FILOSOFÍA</div>
+
+      <h2 class="section-title">
+        El detalle<br>
+        lo cambia todo.
+      </h2>
+
+      <p class="section-description">
+        No se trata solamente de crear algo visualmente atractivo.
+        Se trata de construir experiencias que transmitan una idea,
+        despierten curiosidad y permanezcan en la memoria.
+      </p>
+    </div>
+
+    <div class="about-number reveal">∞</div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contacto">
+
+  <div class="section-label">05 — EL SIGUIENTE PASO</div>
+
+  <h2 class="reveal">
+    Las grandes ideas<br>
+    <em>comienzan aquí.</em>
+  </h2>
+
+  <p class="section-description">
+    Cada gran proyecto comienza con una conversación.
+    Descubramos lo que podemos crear.
+  </p>
+
+  <a href="mailto:hola@tudominio.com" class="primary-btn">
+    HABLEMOS ↗
+  </a>
+
+</section>
+
+<footer>
+  <div>ATELIER. — DIGITAL EXPERIENCES</div>
+  <div>© 2026 — ALL RIGHTS RESERVED</div>
+  <div>DESIGNED WITH PURPOSE.</div>
+</footer>
+
+<!-- THREE.JS ENGINE -->
+
+<script type="module">
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ------------------------------------------------
+   BASIC SETUP
+------------------------------------------------ */
+
+const canvas = document.getElementById('watchCanvas');
+const stage = document.querySelector('.watch-stage');
+const loading = document.getElementById('watchLoading');
+
+let scene, camera, renderer, controls;
+let watchRoot;
+
+let autoRotation = true;
+let exploded = false;
+let animationFrame;
+let initialized = false;
+
+const gold = 0xD6B779;
+const dark = 0x17191F;
+const steel = 0x68636A;
+
+const parts = {};
+const targetPositions = new Map();
+const originalPositions = new Map();
+
+function material(color, metalness=.7, roughness=.3) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    metalness,
+    roughness
+  });
+}
+
+const goldMaterial = material(gold,.9,.23);
+const steelMaterial = material(steel,.85,.28);
+const darkMaterial = material(dark,.8,.3);
+const blackMaterial = material(0x090B10,.45,.25);
+const glassMaterial = new THREE.MeshPhysicalMaterial({
+  color:0xD9C99D,
+  metalness:.05,
+  roughness:.08,
+  transmission:.3,
+  transparent:true,
+  opacity:.3,
+  thickness:.08,
+  clearcoat:1,
+  clearcoatRoughness:.05,
+  depthWrite:false
+});
+
+/* ------------------------------------------------
+   SCENE
+------------------------------------------------ */
+
+function initialize() {
+
+  if(initialized) return;
+
+  initialized = true;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0B0C11);
+
+  camera = new THREE.PerspectiveCamera(
+    38,
+    stage.clientWidth/stage.clientHeight,
+    .1,
+    100
+  );
+
+  camera.position.set(0,0,9);
+
+  renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias:true,
+    alpha:true,
+    powerPreference:'high-performance'
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+  renderer.setSize(
+    stage.clientWidth,
+    stage.clientHeight
+  );
+
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.35;
+
+  controls = new OrbitControls(camera,canvas);
+
+  controls.enableDamping = true;
+  controls.dampingFactor = .055;
+  controls.enablePan = false;
+  controls.enableZoom = true;
+  controls.minDistance = 5;
+  controls.maxDistance = 12;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = .65;
+  controls.target.set(0,0,0);
+
+  /* LIGHTING */
+
+  scene.add(new THREE.AmbientLight(0xffffff,.65));
+
+  const keyLight = new THREE.DirectionalLight(0xFFF1D1,3);
+  keyLight.position.set(4,5,7);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.PointLight(0xD6B779,45);
+  fillLight.position.set(-4,2,4);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.PointLight(0xA9B9D4,30);
+  rimLight.position.set(3,-4,-3);
+  scene.add(rimLight);
+
+  const frontLight = new THREE.PointLight(0xFFFFFF,15);
+  frontLight.position.set(0,0,5);
+  scene.add(frontLight);
+
+  /* WATCH ROOT */
+
+  watchRoot = new THREE.Group();
+  scene.add(watchRoot);
+
+  createWatch();
+
+  controls.autoRotate = true;
+
+  loading.style.display='none';
+
+  animate();
+
+}
+
+/* ------------------------------------------------
+   GEOMETRY HELPERS
+------------------------------------------------ */
+
+function makeCylinder(radius,depth,mat,segments=80) {
+
+  const geometry = new THREE.CylinderGeometry(
+    radius,radius,depth,segments
+  );
+
+  const mesh = new THREE.Mesh(geometry,mat);
+
+  mesh.rotation.x=Math.PI/2;
+
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+
+  return mesh;
+}
+
+function addPart(name,group) {
+
+  group.name=name;
+  watchRoot.add(group);
+
+  parts[name]=group;
+
+  originalPositions.set(name,group.position.clone());
+
+  return group;
+}
+
+/* ------------------------------------------------
+   WATCH MODEL
+------------------------------------------------ */
+
+function createWatch() {
+
+  /* STRAP TOP */
+
+  const topStrap=addPart('strapTop',new THREE.Group());
+
+  const topBody=new THREE.Mesh(
+    new THREE.BoxGeometry(.95,1.7,.20),
+    darkMaterial
+  );
+
+  topBody.position.y=1.85;
+  topBody.castShadow=true;
+  topStrap.add(topBody);
+
+  const topEdge=new THREE.Mesh(
+    new THREE.BoxGeometry(.99,1.7,.08),
+    goldMaterial
+  );
+
+  topEdge.position.set(0,1.85,-.13);
+  topStrap.add(topEdge);
+
+  for(let i=0;i<6;i++) {
+
+    const line=new THREE.Mesh(
+      new THREE.BoxGeometry(.7,.018,.012),
+      steelMaterial
+    );
+
+    line.position.set(0,1.25+i*.22,.11);
+    topStrap.add(line);
+
+  }
+
+  /* STRAP BOTTOM */
+
+  const bottomStrap=addPart('strapBottom',new THREE.Group());
+
+  const bottomBody=new THREE.Mesh(
+    new THREE.BoxGeometry(.95,1.7,.20),
+    darkMaterial
+  );
+
+  bottomBody.position.y=-1.85;
+  bottomBody.castShadow=true;
+  bottomStrap.add(bottomBody);
+
+  const bottomEdge=new THREE.Mesh(
+    new THREE.BoxGeometry(.99,1.7,.08),
+    goldMaterial
+  );
+
+  bottomEdge.position.set(0,-1.85,-.13);
+  bottomStrap.add(bottomEdge);
+
+  /* CASE */
+
+  const caseGroup=addPart('case',new THREE.Group());
+
+  const caseBody=makeCylinder(1.30,.34,steelMaterial);
+  caseGroup.add(caseBody);
+
+  const bezel=makeCylinder(1.25,.15,goldMaterial);
+  bezel.position.z=.20;
+  caseGroup.add(bezel);
+
+  const bezelInner=makeCylinder(1.17,.08,darkMaterial);
+  bezelInner.position.z=.30;
+  caseGroup.add(bezelInner);
+
+  /* LUGS */
+
+  for(const y of [-1.35,1.35]) {
+    for(const x of [-.48,.48]) {
+
+      const lug=new THREE.Mesh(
+        new THREE.BoxGeometry(.23,.55,.3),
+        goldMaterial
+      );
+
+      lug.position.set(x,y,0);
+      lug.castShadow=true;
+      caseGroup.add(lug);
+
+    }
+  }
+
+  /* CROWN */
+
+  const crown=new THREE.Mesh(
+    new THREE.CylinderGeometry(.16,.16,.36,32),
+    goldMaterial
+  );
+
+  crown.rotation.z=Math.PI/2;
+  crown.position.set(1.42,0,0);
+  caseGroup.add(crown);
+
+  /* DIAL */
+
+  const dialGroup=addPart('dial',new THREE.Group());
+
+  const dial=new THREE.Mesh(
+    new THREE.CircleGeometry(1.10,96),
+    blackMaterial
+  );
+
+  dial.position.z=.31;
+  dialGroup.add(dial);
+
+  const dialRing=new THREE.Mesh(
+    new THREE.RingGeometry(1.08,1.11,96),
+    goldMaterial
+  );
+
+  dialRing.position.z=.33;
+  dialGroup.add(dialRing);
+
+  /* MARKERS */
+
+  for(let i=0;i<60;i++) {
+
+    const angle=i*Math.PI/30;
+
+    const major=i%5===0;
+
+    const marker=new THREE.Mesh(
+      new THREE.BoxGeometry(
+        major?.045:.018,
+        major?.13:.055,
+        .025
+      ),
+      goldMaterial
+    );
+
+    const radius=major?.94:.98;
+
+    marker.position.set(
+      Math.sin(angle)*radius,
+      Math.cos(angle)*radius,
+      .35
+    );
+
+    marker.rotation.z=-angle;
+
+    dialGroup.add(marker);
+
+  }
+
+  /* NUMBERS */
+
+  for(let i=1;i<=12;i++) {
+
+    const angle=i*Math.PI/6;
+
+    const geometry=new THREE.BoxGeometry(
+      .07,.11,.025
+    );
+
+    const marker=new THREE.Mesh(geometry,goldMaterial);
+
+    marker.position.set(
+      Math.sin(angle)*.82,
+      Math.cos(angle)*.82,
+      .36
+    );
+
+    dialGroup.add(marker);
+
+  }
+
+  /* LOGO MARK */
+
+  const logoMark=new THREE.Mesh(
+    new THREE.BoxGeometry(.28,.025,.02),
+    goldMaterial
+  );
+
+  logoMark.position.set(0,.52,.36);
+  dialGroup.add(logoMark);
+
+  /* MOVEMENT */
+
+  const movement=addPart('movement',new THREE.Group());
+
+  const movementBase=makeCylinder(.88,.09,darkMaterial);
+  movementBase.position.z=-.24;
+  movement.add(movementBase);
+
+  const gearPositions=[
+    [-.35,.35,.05],
+    [.35,.22,.05],
+    [.20,-.38,.05],
+    [-.35,-.32,.05],
+    [0,0,.06]
+  ];
+
+  const gearMeshes=[];
+
+  gearPositions.forEach((pos,i)=>{
+
+    const gear=new THREE.Group();
+
+    const radius=i===4?.22:.16;
+
+    const body=new THREE.Mesh(
+      new THREE.CylinderGeometry(radius,radius,.055,32),
+      goldMaterial
+    );
+
+    body.rotation.x=Math.PI/2;
+    gear.add(body);
+
+    const inner=new THREE.Mesh(
+      new THREE.TorusGeometry(radius*.68,.018,8,32),
+      steelMaterial
+    );
+
+    inner.position.z=.035;
+    gear.add(inner);
+
+    for(let tooth=0;tooth<12;tooth++) {
+
+      const angle=tooth*Math.PI/6;
+
+      const t=new THREE.Mesh(
+        new THREE.BoxGeometry(.045,.045,.065),
+        goldMaterial
+      );
+
+      t.position.set(
+        Math.cos(angle)*(radius+.01),
+        Math.sin(angle)*(radius+.01),
+        0
+      );
+
+      gear.add(t);
+
+    }
+
+    gear.position.set(pos[0],pos[1],pos[2]-.24);
+
+    movement.add(gear);
+    gearMeshes.push(gear);
+
+  });
+
+  /* SMALL INTERNAL COMPONENTS */
+
+  for(let i=0;i<7;i++) {
+
+    const screw=new THREE.Mesh(
+      new THREE.CylinderGeometry(.035,.035,.025,16),
+      steelMaterial
+    );
+
+    screw.rotation.x=Math.PI/2;
+
+    const angle=i*Math.PI*2/7;
+
+    screw.position.set(
+      Math.cos(angle)*.7,
+      Math.sin(angle)*.7,
+      -.16
+    );
+
+    movement.add(screw);
+
+  }
+
+  /* HANDS */
+
+  const hands=addPart('hands',new THREE.Group());
+
+  function createHand(length,width,z,mat,angle) {
+
+    const hand=new THREE.Mesh(
+      new THREE.BoxGeometry(width,length,.025),
+      mat
+    );
+
+    hand.position.set(0,length/2,z);
+    hand.rotation.z=angle;
+
+    hands.add(hand);
+
+  }
+
+  createHand(.58,.045,.40,goldMaterial,0);
+  createHand(.78,.025,.42,goldMaterial,-.8);
+  createHand(.9,.009,.44,steelMaterial,.5);
+
+  const centerPin=new THREE.Mesh(
+    new THREE.SphereGeometry(.06,24,24),
+    goldMaterial
+  );
+
+  centerPin.position.z=.47;
+  hands.add(centerPin);
+
+  /* GLASS */
+
+  const glass=addPart('glass',new THREE.Group());
+
+  const glassMesh=makeCylinder(1.14,.035,glassMaterial);
+  glassMesh.position.z=.49;
+  glass.add(glassMesh);
+
+  const reflection=new THREE.Mesh(
+    new THREE.CircleGeometry(1.10,96),
+    new THREE.MeshBasicMaterial({
+      color:0xffffff,
+      transparent:true,
+      opacity:.035,
+      side:THREE.DoubleSide
+    })
+  );
+
+  reflection.position.z=.52;
+  glass.add(reflection);
+
+  /* INITIAL POSITIONS */
+
+  Object.values(parts).forEach(group=>{
+    group.userData.initialPosition=group.position.clone();
+  });
+
+  /* GEAR ANIMATION */
+
+  movement.userData.gears=gearMeshes;
+
+}
+
+/* ------------------------------------------------
+   EXPLODED VIEW
+------------------------------------------------ */
+
+const explodedPositions={
+
+  strapTop:new THREE.Vector3(0,.65,0),
+
+  strapBottom:new THREE.Vector3(0,-.65,0),
+
+  case:new THREE.Vector3(0,0,-.35),
+
+  dial:new THREE.Vector3(0,0,-.05),
+
+  movement:new THREE.Vector3(0,0,-1.05),
+
+  hands:new THREE.Vector3(0,0,.85),
+
+  glass:new THREE.Vector3(0,0,1.65)
+
+};
+
+function explodeWatch() {
+
+  exploded=true;
+
+  controls.autoRotate=false;
+
+  Object.keys(parts).forEach(name=>{
+
+    targetPositions.set(
+      name,
+      explodedPositions[name].clone()
+    );
+
+  });
+
+  document.getElementById('watchMode').textContent=
+    'EXPLODED VIEW — COMPONENTS';
+
+  document.getElementById('partTitle').textContent=
+    'La ingeniería, pieza por pieza.';
+
+  document.getElementById('partDescription').textContent=
+    'Cada elemento se separa para revelar la estructura tridimensional del reloj. Selecciona los componentes para conocer su función.';
+
+  document.querySelectorAll('[data-part]').forEach(btn=>{
+    btn.classList.remove('active');
+  });
+
+}
+
+function assembleWatch() {
+
+  exploded=false;
+
+  Object.keys(parts).forEach(name=>{
+
+    targetPositions.set(
+      name,
+      new THREE.Vector3(0,0,0)
+    );
+
+  });
+
+  document.getElementById('watchMode').textContent=
+    '360° INTERACTIVE VIEW';
+
+  document.getElementById('partNumber').textContent='00';
+
+  document.getElementById('partTitle').textContent=
+    'La precisión está en los detalles.';
+
+  document.getElementById('partDescription').textContent=
+    'El reloj vuelve a su estructura original. Cada componente tiene una función.';
+
+  document.querySelectorAll('[data-part]').forEach(btn=>{
+    btn.classList.remove('active');
+  });
+
+  controls.autoRotate=autoRotation;
+
+}
+
+function selectPart(name) {
+
+  if(!parts[name]) return;
+
+  if(!exploded) explodeWatch();
+
+  const information={
+
+    strapTop:[
+      '01',
+      'La correa.',
+      'Conecta el reloj con la muñeca. Su diseño proporciona comodidad, resistencia y personalidad.'
+    ],
+
+    glass:[
+      '02',
+      'El cristal protector.',
+      'Es la cubierta transparente que protege la esfera. Su transparencia permite observar los elementos del reloj.'
+    ],
+
+    dial:[
+      '03',
+      'La esfera.',
+      'Es la superficie donde se muestran las horas y los marcadores que definen la identidad del reloj.'
+    ],
+
+    hands:[
+      '04',
+      'Las agujas.',
+      'Indican las horas, minutos y segundos mediante movimientos coordinados.'
+    ],
+
+    movement:[
+      '05',
+      'El mecanismo.',
+      'Representa el corazón mecánico del reloj. Los engranajes y componentes trabajan juntos para regular el movimiento.'
+    ],
+
+    case:[
+      '06',
+      'La caja.',
+      'Es la estructura principal que protege y sostiene los componentes internos.'
+    ]
+
+  };
+
+  const data=information[name];
+
+  document.getElementById('partNumber').textContent=data[0];
+  document.getElementById('partTitle').textContent=data[1];
+  document.getElementById('partDescription').textContent=data[2];
+
+  document.querySelectorAll('[data-part]').forEach(btn=>{
+    btn.classList.toggle(
+      'active',
+      btn.dataset.part===name
+    );
+  });
+
+}
+
+/* ------------------------------------------------
+   SMOOTH ANIMATION ENGINE
+------------------------------------------------ */
+
+const clock=new THREE.Clock();
+
+function animate() {
+
+  animationFrame=requestAnimationFrame(animate);
+
+  const delta=Math.min(clock.getDelta(),.05);
+
+  const elapsed=clock.elapsedTime;
+
+  /* Smooth part interpolation */
+
+  Object.keys(parts).forEach(name=>{
+
+    const group=parts[name];
+    const target=targetPositions.get(name);
+
+    if(target) {
+
+      group.position.lerp(
+        target,
+        1-Math.pow(.001,delta)
+      );
+
+    }
+
+  });
+
+  /* Gears */
+
+  if(parts.movement?.userData.gears) {
+
+    parts.movement.userData.gears.forEach((gear,i)=>{
+
+      gear.rotation.z+=delta*(i%2===0?1:-1)*.45;
+
+    });
+
+  }
+
+  /* Gentle floating motion */
+
+  if(!exploded) {
+
+    watchRoot.position.y=Math.sin(elapsed*.7)*.025;
+
+  } else {
+
+    watchRoot.position.y=THREE.MathUtils.lerp(
+      watchRoot.position.y,0,.05
+    );
+
+  }
+
+  controls.update();
+
+  renderer.render(scene,camera);
+
+}
+
+/* ------------------------------------------------
+   CONTROLS
+------------------------------------------------ */
+
+document.getElementById('explodeBtn')
+  .addEventListener('click',explodeWatch);
+
+document.getElementById('assembleBtn')
+  .addEventListener('click',assembleWatch);
+
+document.getElementById('rotateBtn')
+  .addEventListener('click',()=>{
+
+    autoRotation=!autoRotation;
+
+    controls.autoRotate=autoRotation;
+
+    document.getElementById('rotateBtn').textContent=
+      autoRotation?'DETENER ROTACIÓN':'ACTIVAR ROTACIÓN';
+
+  });
+
+document.querySelectorAll('[data-part]').forEach(button=>{
+
+  button.addEventListener('click',()=>{
+
+    selectPart(button.dataset.part);
+
+  });
+
+});
+
+/* ------------------------------------------------
+   RESIZE
+------------------------------------------------ */
+
+function resize() {
+
+  if(!renderer || !camera) return;
+
+  const width=stage.clientWidth;
+  const height=stage.clientHeight;
+
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width,height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+}
+
+window.addEventListener('resize',resize);
+
+/* ------------------------------------------------
+   INITIALIZATION
+------------------------------------------------ */
+
+if('IntersectionObserver' in window) {
+
+  const watchObserver=new IntersectionObserver(entries=>{
+
+    if(entries.some(entry=>entry.isIntersecting)) {
+
+      initialize();
+      watchObserver.disconnect();
+
+    }
+
+  },{threshold:.05});
+
+  watchObserver.observe(stage);
+
+} else {
+
+  initialize();
+
+}
+
+window.addEventListener('load',()=>{
+
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hide');
+  },1600);
+
+});
+
+/* ------------------------------------------------
+   PAGE REVEAL ANIMATIONS
+------------------------------------------------ */
+
+const observer=new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting) {
+
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(element=>{
+  observer.observe(element);
+});
+
+/* NAV SCROLL EFFECT */
+
+window.addEventListener('scroll',()=>{
+
+  const nav=document.querySelector('nav');
+
+  if(window.scrollY>60) {
+
+    nav.style.background='rgba(8,9,13,.95)';
+    nav.style.borderBottomColor='rgba(214,183,121,.15)';
+
+  } else {
+
+    nav.style.background='rgba(8,9,13,.8)';
+    nav.style.borderBottomColor='rgba(255,255,255,.07)';
+
+  }
+
+},{passive:true});
+
+</script>
+
+</body>
+</html>
